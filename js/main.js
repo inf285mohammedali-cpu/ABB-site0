@@ -102,3 +102,14 @@ if (form) {
     if (e.key === "Escape" && box.classList.contains("open")) closeBox();
   });
 })();
+
+// زر Reset: يمسح رسائل الخطأ والنجاح مع الحقول
+const resetForm = document.getElementById("contactForm");
+if (resetForm) {
+  resetForm.addEventListener("reset", function () {
+    resetForm.querySelectorAll(".error").forEach(function (p) {
+      p.textContent = "";
+    });
+    document.getElementById("success").classList.add("hidden");
+  });
+}
